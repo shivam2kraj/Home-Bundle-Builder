@@ -122,7 +122,7 @@ export const ReviewPanel: React.FC = () => {
   const hasItems = reviewItems.length > 0;
 
   return (
-    <div className="bg-[#eef0f8] rounded-2xl border border-[#dde0ef] overflow-hidden">
+    <div className="bg-[#f0f2fa] rounded-2xl border border-[#dde0ef] overflow-hidden">
 
       {/* ── REVIEW label ── */}
       <div className="px-4 pt-4 pb-0">
@@ -131,10 +131,10 @@ export const ReviewPanel: React.FC = () => {
 
       {/* ── Title + subtitle ── */}
       <div className="px-4 pt-1 pb-3">
-        <h2 className="text-[1.1rem] sm:text-[1.15rem] font-bold text-gray-900 leading-snug tracking-tight">
+        <h2 className="text-[1.1rem] sm:text-[1.15rem] font-bold text-gray-900 leading-snug tracking-tight inline-block pb-[1px]">
           Your security system
         </h2>
-        <p className="text-[10.5px] text-gray-500 mt-0.5 leading-snug">
+        <p className="text-[10.5px] text-gray-500 mt-1.5 leading-snug">
           Review your personalized protection system designed to keep what matters most safe.
         </p>
       </div>
@@ -159,7 +159,7 @@ export const ReviewPanel: React.FC = () => {
               <div key={category} className="mb-3">
 
                 {/* Category label */}
-                <p className="text-[9px] font-bold text-gray-400 uppercase tracking-[0.14em] mb-2">
+                <p className="text-[9px] font-bold text-gray-400 uppercase tracking-[0.16em] mb-2">
                   {label}
                 </p>
 
@@ -204,10 +204,7 @@ export const ReviewPanel: React.FC = () => {
                             {item.priceNote ?? ''}
                           </p>
                         )}
-                        <p className={[
-                          'text-[11px] font-bold leading-tight',
-                          item.isFree ? 'text-brand-purple' : 'text-gray-900',
-                        ].join(' ')}>
+                        <p className="text-[11px] font-bold leading-tight text-brand-purple">
                           {item.isFree ? 'FREE'
                             : isPlan
                               ? `$${item.price.toFixed(2)}${item.priceNote ?? ''}`
@@ -242,8 +239,8 @@ export const ReviewPanel: React.FC = () => {
           {/* ── Badge + financing + total ── */}
           <div className="flex items-center gap-2 mb-2">
             {/* Badge left */}
-            <SatisfactionBadge />
-
+            {/* <SatisfactionBadge /> */}
+<img src="/dis.png" alt="100% Wyze satisfaction guarantee" className="w-[68px] h-[68px] flex-shrink-0" />
             {/* Right: pill + total stacked */}
             <div className="flex-1 flex flex-col gap-1.5">
               {/* Financing pill */}
@@ -266,7 +263,7 @@ export const ReviewPanel: React.FC = () => {
 
           {/* ── Savings callout ── */}
           {savings > 0 && (
-            <p className="text-center text-[10.5px] font-semibold text-brand-purple mb-3 leading-snug">
+            <p className="text-center text-[10.5px] font-semibold text-[#22c55e] mb-3 leading-snug">
               Congrats! You're saving ${savings.toFixed(2)} on your security bundle!
             </p>
           )}
@@ -275,7 +272,7 @@ export const ReviewPanel: React.FC = () => {
           <button
             type="button"
             onClick={() => { setCheckoutDone(true); setTimeout(() => setCheckoutDone(false), 3000); }}
-            className="w-full py-3.5 bg-brand-purple hover:bg-brand-purple-dark text-white font-bold rounded-full transition-colors text-[14px] tracking-wide mb-2"
+            className="w-full py-3.5 bg-brand-purple hover:bg-brand-purple-dark text-white font-bold rounded-xl transition-colors text-[15px] tracking-wide mb-2"
           >
             {checkoutDone ? '✓ Order Placed!' : 'Checkout'}
           </button>
@@ -285,7 +282,7 @@ export const ReviewPanel: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 2500); }}
-              className="text-[11px] text-gray-500 hover:text-brand-purple underline underline-offset-2 transition-colors italic"
+              className="text-[11px] text-gray-500 hover:text-brand-purple underline underline-offset-2 transition-colors"
             >
               {saved ? '✓ System saved!' : 'Save my system for later'}
             </button>

@@ -30,10 +30,10 @@ export const VariantSelector: React.FC<VariantSelectorProps> = ({
                 : 'border-gray-300 bg-white text-gray-600 hover:border-gray-400',
             ].join(' ')}
           >
-            {/* Solid color swatch circle */}
-            <span
-              className="w-3.5 h-3.5 rounded-full flex-shrink-0 ring-1 ring-inset ring-black/10"
-              style={{ backgroundColor: variant.color }}
+            <img
+              src={variant.image}
+              alt=""
+              className="w-4 h-4 object-contain flex-shrink-0"
               aria-hidden="true"
             />
             {variant.label}
